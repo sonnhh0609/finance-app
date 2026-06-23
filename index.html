@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ứng dụng quản lý tài chính cá nhân - theo dõi thu chi, ngân sách và báo cáo tài chính thông minh" />
+  <title>FinanceApp – Quản Lý Tài Chính</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <span class="logo-text">FinanceApp</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </span>
+        <span class="nav-label">Tổng Quan</span>
+        <span class="nav-indicator"></span>
+      </a>
+      <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </span>
+        <span class="nav-label">Giao Dịch</span>
+        <span class="nav-indicator"></span>
+      </a>
+      <a href="#" class="nav-item" data-page="categories" id="nav-categories">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </span>
+        <span class="nav-label">Danh Mục</span>
+        <span class="nav-indicator"></span>
+      </a>
+      <a href="#" class="nav-item" data-page="budget" id="nav-budget">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </span>
+        <span class="nav-label">Ngân Sách</span>
+        <span class="nav-indicator"></span>
+      </a>
+      <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </span>
+        <span class="nav-label">Báo Cáo</span>
+        <span class="nav-indicator"></span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="user-info">
+          <div class="user-name">Người Dùng</div>
+          <div class="user-sub">Cá nhân</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="page-title" id="pageTitle">Tổng Quan</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge" id="currentDate"></div>
+        <button class="btn btn-primary" id="addTransactionBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Thêm Giao Dịch</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="page-wrapper">
+      <div class="page active" id="page-dashboard"></div>
+      <div class="page" id="page-transactions"></div>
+      <div class="page" id="page-categories"></div>
+      <div class="page" id="page-budget"></div>
+      <div class="page" id="page-reports"></div>
+    </div>
+  </main>
+
+  <!-- ===== MODAL: ADD/EDIT TRANSACTION ===== -->
+  <div class="modal-backdrop" id="transactionModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Thêm Giao Dịch</h2>
+        <button class="modal-close" id="modalClose" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="type-toggle">
+        <button class="type-btn income active" id="btnIncome" data-type="income">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          Thu Nhập
+        </button>
+        <button class="type-btn expense" id="btnExpense" data-type="expense">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          Chi Tiêu
+        </button>
+      </div>
+
+      <form id="transactionForm" class="modal-form">
+        <input type="hidden" id="txId" />
+        <div class="form-group">
+          <label for="txAmount">Số Tiền (VNĐ)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">₫</span>
+            <input type="number" id="txAmount" placeholder="0" min="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="txCategory">Danh Mục</label>
+          <select id="txCategory" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="txDate">Ngày</label>
+            <input type="date" id="txDate" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="txNote">Ghi Chú</label>
+          <input type="text" id="txNote" placeholder="Ghi chú (tùy chọn)" maxlength="100" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Lưu
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: CATEGORY ===== -->
+  <div class="modal-backdrop" id="categoryModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">Thêm Danh Mục</h2>
+        <button class="modal-close" id="categoryModalClose" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="categoryForm" class="modal-form">
+        <div class="form-group">
+          <label for="catName">Tên Danh Mục</label>
+          <input type="text" id="catName" placeholder="VD: Cà phê" required maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label for="catIcon">Icon (Emoji)</label>
+          <input type="text" id="catIcon" placeholder="VD: ☕" maxlength="2" required />
+        </div>
+        <div class="form-group">
+          <label for="catColor">Màu Sắc</label>
+          <input type="color" id="catColor" value="#6366f1" />
+        </div>
+        <div class="form-group">
+          <label>Loại</label>
+          <div class="type-toggle">
+            <button type="button" class="type-btn expense active" id="catTypeExpense" data-type="expense">Chi Tiêu</button>
+            <button type="button" class="type-btn income" id="catTypeIncome" data-type="income">Thu Nhập</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="categoryModalCancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Thêm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: BUDGET ===== -->
+  <div class="modal-backdrop" id="budgetModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title" id="budgetModalTitle">Đặt Ngân Sách</h2>
+        <button class="modal-close" id="budgetModalClose" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="budgetForm" class="modal-form">
+        <input type="hidden" id="budgetCategoryId" />
+        <div class="form-group">
+          <label for="budgetAmount">Ngân Sách (VNĐ)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">₫</span>
+            <input type="number" id="budgetAmount" placeholder="0" min="1" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="budgetModalCancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span id="toastMessage">Thành công!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
